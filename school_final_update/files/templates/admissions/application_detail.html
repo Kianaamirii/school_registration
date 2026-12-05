@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Application Details | Bright Future Academy{% endblock %}
+{% block content %}
+<section class="dashboard-background"><div class="container narrow-page"><a class="d-inline-block mb-4" href="{% url 'accounts:dashboard' %}">← Back to Dashboard</a>
+<div class="panel-card"><div class="d-flex justify-content-between flex-wrap gap-3 align-items-start mb-3"><div><span class="section-kicker">APPLICATION #{{ application.pk }}</span><h1 class="h2 fw-bold mb-0">{{ application.student.first_name }} {{ application.student.last_name }}</h1></div>
+{% if application.status == 'approved' %}<span class="status-pill status-approved">Approved</span>{% elif application.status == 'rejected' %}<span class="status-pill status-rejected">Rejected</span>{% else %}<span class="status-pill status-pending">Pending Review</span>{% endif %}
+</div><hr>
+<div class="row g-4 my-2"><div class="col-sm-6"><span class="detail-label">Grade</span><p class="detail-value">Grade {{ application.grade.number }}</p></div><div class="col-sm-6"><span class="detail-label">Academic Year</span><p class="detail-value">{{ application.academic_year.name }}</p></div><div class="col-sm-6"><span class="detail-label">Date of Birth</span><p class="detail-value">{{ application.student.date_of_birth|date:"M j, Y" }}</p></div><div class="col-sm-6"><span class="detail-label">Submitted On</span><p class="detail-value">{{ application.submitted_at|date:"M j, Y H:i" }}</p></div></div>
+{% if application.admin_note %}<div class="year-info mt-3"><strong>Staff note</strong><div class="mt-2">{{ application.admin_note|linebreaksbr }}</div></div>{% endif %}
+<p class="text-secondary small mt-4 mb-0">Decisions are made by school staff. Updates appear automatically on your dashboard.</p>
+</div></div></section>
+{% endblock %}

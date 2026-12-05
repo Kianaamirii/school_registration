@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block title %}Parent Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="mb-4">
+            <h2 class="fw-bold">
+                Welcome, {{ request.user.first_name|default:request.user.username }}!
+            </h2>
+
+
+            <a href="{% url 'admissions:register' %}"
+   class="btn btn-primary mb-4">
+    + Register New Student
+</a>
+
+            <p class="text-muted">
+                Manage your children's school applications.
+            </p>
+        </div>
+
+        <div class="dashboard-card">
+
+            <h4 class="fw-bold mb-4">
+                My Students
+            </h4>
+
+            {% for student in students %}
+
+                <div class="student-item mb-3">
+
+                    <h5>
+                        {{ student.first_name }}
+                        {{ student.last_name }}
+                    </h5>
+
+                    <p class="text-muted mb-2">
+                        Date of Birth:
+                        {{ student.date_of_birth }}
+                    </p>
+
+                    {% for application in student.applications.all %}
+                        <div class="mb-2">
+                            Grade {{ application.grade.number }}
+                            -
+                            {{ application.academic_year.name }}
+
+                            <span class="badge
+                                {% if application.status == 'approved' %}
+                                    bg-success
+                                {% elif application.status == 'rejected' %}
+                                    bg-danger
+                                {% else %}
+                                    bg-warning text-dark
+                                {% endif %}">
+
+                                {{ application.get_status_display }}
+                            </span>
+                        </div>
+                    {% empty %}
+                        <p class="small">
+                            No applications submitted yet.
+                        </p>
+                    {% endfor %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="text-center py-4">
+
+                    <h5>No students registered yet</h5>
+
+                    <p class="text-muted">
+                        You haven't added any students.
+                    </p>
+
+                    <p>
+                        Student registration will be available soon.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

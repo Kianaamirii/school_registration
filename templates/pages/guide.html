@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Admission Guide | Bright Future Academy{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="section-kicker text-light">STEP-BY-STEP</span><h1>Admission Guide</h1><p>Everything you need to know about the registration workflow.</p></div></section>
+<section class="content-section"><div class="container narrow-page">
+<div class="guide-step"><span>01</span><div><h3>Create a parent account</h3><p>Choose Create Account, enter your information, and set a password. Existing users can log in.</p></div></div>
+<div class="guide-step"><span>02</span><div><h3>Register a student</h3><p>From your dashboard, select Register New Student. Enter the child's details and desired grade.</p></div></div>
+<div class="guide-step"><span>03</span><div><h3>Submit and track your application</h3><p>New applications start with Pending status. Your dashboard displays the current status and any staff notes.</p></div></div>
+<div class="guide-step"><span>04</span><div><h3>Staff review</h3><p>School administrators review each request and mark it Approved or Rejected. A grade must have capacity for an approval.</p></div></div>
+<div class="pt-3"><a class="btn btn-primary btn-lg" href="{% if user.is_authenticated %}{% if user.is_staff %}{% url 'admin:index' %}{% else %}{% url 'admissions:register' %}{% endif %}{% else %}{% url 'accounts:signup' %}{% endif %}">Start Registration →</a></div>
+</div></section>
+{% endblock %}

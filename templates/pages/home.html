@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Home | Bright Future Academy{% endblock %}
+{% block content %}
+<section class="hero-area">
+  <div class="hero-glow"></div>
+  <div class="container position-relative py-5">
+    <div class="row align-items-center g-5 py-lg-5">
+      <div class="col-lg-7 py-4">
+        <span class="eyebrow">WELCOME TO BRIGHT FUTURE ACADEMY</span>
+        <h1 class="hero-title mt-4">Learning today.<br><span>Leading tomorrow.</span></h1>
+        <p class="hero-text mt-3 mb-4">A smoother way to begin your child's educational journey. Create a parent account, submit your application and follow its progress online.</p>
+        {% if active_year %}<p class="hero-year mb-4">● Admissions system active for {{ active_year.name }}</p>{% else %}<p class="hero-year mb-4">● New admissions are not currently open</p>{% endif %}
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-gold btn-lg" href="{% if user.is_authenticated %}{% if user.is_staff %}{% url 'admin:index' %}{% else %}{% url 'admissions:register' %}{% endif %}{% else %}{% url 'accounts:signup' %}{% endif %}">Start Registration <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light btn-lg" href="{% url 'pages:guide' %}">How It Works</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-visual" aria-label="Illustration of the school enrollment process">
+          <div class="visual-top"><span class="visual-icon">✦</span><span>YOUR ADMISSION JOURNEY</span></div>
+          <div class="visual-step"><span class="step-number">01</span><div><strong>Create your account</strong><small>Get started in a few minutes</small></div><span class="step-check">✓</span></div>
+          <div class="visual-step"><span class="step-number">02</span><div><strong>Submit your details</strong><small>Choose the appropriate grade</small></div><span class="step-check">✓</span></div>
+          <div class="visual-step"><span class="step-number">03</span><div><strong>Track your application</strong><small>See updates in your dashboard</small></div><span class="step-pending">●</span></div>
+          <div class="visual-foot">Simple steps. Clear progress. Bright future.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="how-it-works">
+  <div class="container">
+    <div class="section-intro text-center mb-5">
+      <span class="section-kicker">THE ADMISSION PROCESS</span>
+      <h2>Three steps to get started</h2>
+      <p>Our online process keeps everything clear and organized.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="feature-box h-100"><div class="feature-symbol">01</div><h3>Create an account</h3><p>Sign up as a parent to access the secure application portal.</p></div></div>
+      <div class="col-md-4"><div class="feature-box h-100"><div class="feature-symbol">02</div><h3>Register your child</h3><p>Enter student information and select the desired grade level.</p></div></div>
+      <div class="col-md-4"><div class="feature-box h-100"><div class="feature-symbol">03</div><h3>Follow the decision</h3><p>See whether an application is pending, approved or rejected.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="content-section section-tint" id="grades">
+  <div class="container">
+    <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
+      <div><span class="section-kicker">ACADEMIC PROGRAM</span><h2>Available grade levels</h2><p class="text-secondary mb-0">Class capacities are managed by school administrators.</p></div>
+      {% if active_year %}<span class="tag-year">Academic Year {{ active_year.name }}</span>{% endif %}
+    </div>
+    <div class="row g-4">
+      {% for grade in grades %}
+        <div class="col-md-6 col-lg-4"><div class="grade-box h-100"><div class="grade-illustration">{{ grade.number }}</div><div><h3>Grade {{ grade.number }}</h3><p class="mb-2 text-secondary">Class capacity: {{ grade.capacity }} students</p><span class="seats-label">{{ grade.available_seats }} seats remaining</span></div></div></div>
+      {% empty %}
+        <div class="col-12"><div class="empty-state">No grade levels have been configured yet. An administrator can add them in the staff panel.</div></div>
+      {% endfor %}
+    </div>
+    <p class="small text-secondary mt-3 mb-0">Seat availability is calculated from approved applications for the active year. Pending applications are not reserved.</p>
+  </div>
+</section>
+<section class="content-section"><div class="container"><div class="cta-card d-flex flex-column flex-lg-row gap-4 justify-content-between align-items-lg-center"><div><span class="section-kicker text-light">READY TO BEGIN?</span><h2 class="mb-2">Take the first step today.</h2><p class="mb-0">All enrollment requests can be tracked from your personal dashboard.</p></div><a class="btn btn-gold btn-lg flex-shrink-0" href="{% if user.is_authenticated %}{% if user.is_staff %}{% url 'admin:index' %}{% else %}{% url 'admissions:register' %}{% endif %}{% else %}{% url 'accounts:signup' %}{% endif %}">Apply Online →</a></div></div></section>
+{% endblock %}
